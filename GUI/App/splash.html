@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Opening Uranium</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      height: 100vh;
+      padding: 24px 36px 28px;
+      font: 13px 'Segoe UI', sans-serif;
+      color: #d2dce6;
+      background: radial-gradient(ellipse 70% 65% at 50% 28%, #113134, transparent), #0c0e11;
+      border: 1px solid #24383c;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    header, footer { display: flex; align-items: center; gap: 9px }
+    header { font-weight: 600; font-size: 15px; color: white }
+    header img { border-radius: 6px }
+    #version { margin-left: auto; font-size: 12px; font-weight: 400; color: #97acbc }
+    main { text-align: center }
+    main video {
+      display: block;
+      margin: -6px auto -4px;
+      width: 340px;
+      mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent);
+      aspect-ratio: 1280 / 540;
+      pointer-events: none;
+    }
+    h1 { margin: 0; color: #f1f7fa; font-size: 23px; letter-spacing: -.65px; font-weight: 600 }
+    #step { margin-top: 7px; height: 20px; color: #a6b9c7 }
+    .track { height: 3px; background: #1c2a33; border-radius: 3px; margin: 21px 0 13px; overflow: hidden }
+    .track::before {
+      content: ''; display: block; width: 53%; height: 100%;
+      background: linear-gradient(90deg, transparent, #63f6bc, #59caff, transparent);
+      animation: sweep 1.35s ease-in-out infinite;
+    }
+    footer { font-size: 12px; color: #9eafbe }
+    footer::before { content: ''; width: 6px; height: 6px; background: #53c8ff; border-radius: 50% }
+    footer[data-state="current"]::before { background: #59e6af }
+    footer[data-state="offline"]::before, footer[data-state="server"]::before { background: #fbbf24 }
+    @keyframes sweep { from { transform: translateX(-100%) } to { transform: translateX(190%) } }
+    @media (prefers-reduced-motion: reduce) { .track::before { animation: none } }
+  </style>
+</head>
+<body>
+  <header><img src="/uranium.png" width="26" height="26" alt="">Uranium<span id="version"></span></header>
+  <main>
+    <video src="../../Video/uranium-hero.webm" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    <h1>Opening Uranium</h1>
+    <div id="step" role="status">Preparing local storage…</div>
+  </main>
+  <div class="track"></div>
+  <footer role="status">Checking for updates…</footer>
+</body>
+</html>

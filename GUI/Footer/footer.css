@@ -1,0 +1,174 @@
+.u-footer {
+  position: relative;
+  height: 30px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(11, 14, 18, 0.94), #090b0e);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11.5px;
+  color: var(--muted);
+  z-index: 10;
+}
+
+.u-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.14), transparent);
+  pointer-events: none;
+}
+
+.u-footer-left,
+.u-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.u-footer-right {
+  flex-shrink: 0;
+}
+
+.u-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+}
+
+.u-version.warn { color: #fbbf70 }
+.u-version.available { color: #66e8c2 }
+button.u-version:hover { background: var(--surface-hover) }
+
+.u-footer-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 420px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  color: var(--muted);
+  transition: color var(--dur-fast, 150ms) ease, background var(--dur-fast, 150ms) ease;
+}
+
+.u-footer-path svg {
+  transition: color var(--dur-fast, 150ms) ease, transform var(--dur-med, 200ms) var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.u-footer-path.has-project svg {
+  color: rgba(56, 189, 248, 0.78);
+}
+
+.u-footer-path:hover {
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.u-footer-path:hover svg {
+  color: #38bdf8;
+  transform: scale(1.1);
+}
+
+.u-footer-agents {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background var(--dur-fast, 150ms) ease,
+    border-color var(--dur-fast, 150ms) ease,
+    color var(--dur-fast, 150ms) ease,
+    box-shadow var(--dur-med, 200ms) ease,
+    transform var(--dur-fast, 140ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.u-footer-agents:hover {
+  background: var(--surface-hover);
+  border-color: rgba(56, 189, 248, 0.24);
+  color: var(--text);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.1);
+  transform: translateY(-1px);
+}
+
+.u-footer-agents:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+.u-footer-agents.live {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.07);
+  color: #a7f3d0;
+}
+
+.u-footer-agents.retrying {
+  border-color: rgba(245, 158, 11, 0.36);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde68a;
+}
+
+.u-footer-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.u-footer-dot-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  animation: uFooterDotBreathe 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--dot-i, 0) * 280ms);
+  transition: transform var(--dur-med, 220ms) var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.u-footer-dot-slot.inactive {
+  animation: none;
+  opacity: 0.72;
+}
+
+.u-footer-agents:hover .u-footer-dot-slot {
+  transform: scale(1.22);
+}
+
+@keyframes uFooterDotBreathe {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.68;
+    filter: brightness(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-footer-dot-slot {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.u-system-usage, .u-system-usage span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap }
+.u-system-usage { gap: 13px; padding-right: 10px; border-right: 1px solid var(--border) }
+.u-system-usage b { font-weight: 580; font-variant-numeric: tabular-nums; color: var(--text); min-width: 28px }
+.u-system-usage svg { color: #69bfed }
+.u-system-usage span + span svg { color: #64ddb5 }

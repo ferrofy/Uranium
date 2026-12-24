@@ -1,0 +1,226 @@
+.u-app {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 42% at 52% -4%, rgba(56, 189, 248, 0.055), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 88% 96%, rgba(16, 185, 129, 0.042), transparent 64%),
+    var(--bg);
+}
+
+.u-main {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.u-main > .u-health-page,
+.u-main > .u-onboard {
+  animation: uAppViewIn 300ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+.u-home {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  gap: 20px;
+  transition: gap var(--dur-med, 260ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)), padding var(--dur-med, 260ms) ease;
+  animation: uAppViewIn 340ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+}
+
+.u-home::-webkit-scrollbar,
+.u-chat-composer .u-strip-collapse-inner::-webkit-scrollbar,
+.u-agent-chips::-webkit-scrollbar { display: none }
+
+.u-home > * {
+  transition:
+    transform var(--dur-slow, 360ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity var(--dur-med, 240ms) ease,
+    margin var(--dur-med, 240ms) ease;
+}
+
+.u-home-hero {
+  display: grid;
+  min-height: 92px;
+  align-items: center;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 3px;
+}
+
+.u-home-hero-video {
+  display: block;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+  width: clamp(360px, 59vh, 540px);
+  max-width: 72vw;
+  aspect-ratio: 1280 / 540;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse closest-side, #000 80%, transparent);
+  animation: uAppHeroIn 540ms var(--ease-spring) backwards;
+}
+
+@media (max-height: 820px) {
+  .u-home { gap: 12px; padding-block: 10px }
+  .u-home:has(.u-per-agent-grid) .u-home-hero { display: flex; min-height: 34px }
+  .u-home:has(.u-per-agent-grid) .u-home-hero-video { width: 138px }
+}
+
+.u-home-hero h1 {
+  font-size: 31px;
+  font-weight: 640;
+  letter-spacing: -0.95px;
+  color: var(--text);
+  animation: uAppTitleIn 420ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) 60ms backwards;
+}
+
+.u-home-strip {
+  width: min(820px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  transition:
+    opacity var(--dur-med, 240ms) ease,
+    transform var(--dur-slow, 340ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  animation: uAppDockIn 440ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) 120ms backwards;
+}
+
+.u-home > .u-searchbox-wrap,
+.u-home > .u-home-strip {
+  flex: none;
+}
+
+@media (max-height: 720px) {
+  .u-home { padding-block: 6px; gap: 6px }
+  .u-home-hero { display: flex; min-height: 34px }
+  .u-home-hero-video { width: clamp(80px, calc(100vh - 560px), 152px) }
+  .u-home-hero h1 { font-size: 23px }
+}
+
+.u-toast {
+  position: fixed;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(560px, calc(100vw - 32px));
+  background: linear-gradient(180deg, rgba(25, 31, 41, 0.94), rgba(18, 22, 29, 0.96));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.56),
+    0 0 22px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  z-index: 90;
+  animation: uAppToastIn 320ms var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+.u-toast span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-error-screen img {
+  border-radius: 12px;
+  animation: uAppHeroGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes uAppViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes uAppHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes uAppHeroGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.14));
+  }
+  50% {
+    filter: drop-shadow(0 22px 46px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 36px rgba(16, 185, 129, 0.24));
+  }
+}
+
+@keyframes uAppTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes uAppDockIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes uAppToastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-main > .u-health-page,
+  .u-main > .u-onboard,
+  .u-home,
+  .u-home-hero-video,
+  .u-home-hero h1,
+  .u-home-strip,
+  .u-toast,
+  .u-error-screen img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
